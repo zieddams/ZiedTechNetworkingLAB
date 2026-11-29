@@ -84,6 +84,15 @@ if (hasArg("--rollback"))
     return;
 }
 
+if (hasArg("--stats"))
+{
+    int minutes = int.TryParse(getOpt("--minutes"), out int m) ? m : 60;
+    string db = config.GetValue<string>("DatabasePath") ?? "metrics.db";
+    string dbFull = Path.IsPathRooted(db) ? db : Path.Combine(AppContext.BaseDirectory, db);
+    MetricsStats.Print(dbFull, minutes);
+    return;
+}
+
 string? downloadUrl = getOpt("--download");
 if (downloadUrl != null)
 {
@@ -104,7 +113,7 @@ Console.WriteLine("====================================");
 Console.WriteLine($"Native DLL : {(usingNative ? "FOUND (native ICMP)" : "NOT FOUND (.NET fallback)")}");
 Console.WriteLine($"Interval   : {intervalSec}s | Adapter: {adapterName}");
 Console.WriteLine($"Database   : {config.GetValue<string>("DatabasePath") ?? "metrics.db"}");
-Console.WriteLine("Commands   : --report | --benchmark | --snapshot");
+Console.WriteLine("Commands   : --report | --benchmark | --snapshot | --stats [--minutes N]");
 Console.WriteLine("             --optimize-gaming [--no-scan] [--power-plan] [--no-bench]");
 Console.WriteLine("             --rollback");
 Console.WriteLine("             --download <url> [--connections N] [--bytes N] [--out file]");

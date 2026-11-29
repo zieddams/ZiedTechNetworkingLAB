@@ -52,9 +52,17 @@ dotnet run -- --download <url> [--connections 8] [--bytes 20971520] [--out file]
 :: One collection pass (writes to metrics.db)
 dotnet run -- --once
 
+:: History summary from the local SQLite database
+dotnet run -- --stats [--minutes 60]
+
 :: Continuous collection every PingIntervalSec
 dotnet run
 ```
+
+## One-click scripts
+
+- `apply_gaming_profile.cmd` - self-elevates, applies the profile, shows before/after.
+- `rollback_network.cmd` - self-elevates, restores the snapshot.
 
 ## What the gaming profile changes
 

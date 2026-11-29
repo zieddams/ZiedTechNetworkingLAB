@@ -14,7 +14,10 @@ public class NetworkCollector
     {
         _hosts = config.GetSection("Hosts").Get<IList<string>>() ?? new List<string>();
         _timeoutMs = config.GetValue<int>("PingTimeoutMs", 1000);
-        _dbPath = config.GetValue<string>("DatabasePath") ?? "metrics.db";
+        string configuredDb = config.GetValue<string>("DatabasePath") ?? "metrics.db";
+        _dbPath = Path.IsPathRooted(configuredDb)
+            ? configuredDb
+            : Path.Combine(AppContext.BaseDirectory, configuredDb);
         _connectionString = $"Data Source={_dbPath}";
         EnsureDatabase();
     }
