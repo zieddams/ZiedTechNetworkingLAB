@@ -47,6 +47,16 @@ if (hasArg("--snapshot"))
     return;
 }
 
+if (hasArg("--survey"))
+{
+    int scans = int.TryParse(getOpt("--scans"), out int sc) ? sc : 3;
+    int delay = int.TryParse(getOpt("--delay"), out int dl) ? dl : 5;
+    string report = getOpt("--out") ??
+        Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", "..", "docs", "channel-survey.md"));
+    ChannelSurvey.Run(adapterName, scans, delay, report);
+    return;
+}
+
 if (hasArg("--benchmark"))
 {
     LatencyBenchmark.Run(hosts, samples: 20, timeoutMs: timeoutMs, delayMs: 100);
@@ -113,7 +123,7 @@ Console.WriteLine("====================================");
 Console.WriteLine($"Native DLL : {(usingNative ? "FOUND (native ICMP)" : "NOT FOUND (.NET fallback)")}");
 Console.WriteLine($"Interval   : {intervalSec}s | Adapter: {adapterName}");
 Console.WriteLine($"Database   : {config.GetValue<string>("DatabasePath") ?? "metrics.db"}");
-Console.WriteLine("Commands   : --report | --benchmark | --snapshot | --stats [--minutes N]");
+Console.WriteLine("Commands   : --report | --survey [--scans N] [--delay S] | --benchmark | --snapshot | --stats [--minutes N]");
 Console.WriteLine("             --optimize-gaming [--no-scan] [--power-plan] [--no-bench]");
 Console.WriteLine("             --rollback");
 Console.WriteLine("             --download <url> [--connections N] [--bytes N] [--out file]");
