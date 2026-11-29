@@ -1,11 +1,15 @@
 bin/
 obj/
+Release/
 *.user
 *.suo
 *.exe
 *.dll
 *.pdb
+*.obj
+*.lib
+*.exp
+*.db
 *.vsconfig
 .vscode/
 Debug/
-Release/
