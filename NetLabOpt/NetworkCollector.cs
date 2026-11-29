@@ -36,9 +36,8 @@ public class NetworkCollector
 
     public void Collect()
     {
-        // Determine if the native DLL is available; if not, fall back to .NET Ping.
-        var nativeDllPath = Path.Combine(AppContext.BaseDirectory, "NativePing.dll");
-        bool useNative = File.Exists(nativeDllPath);
+        // Use the native DLL when it actually loads; otherwise fall back to .NET Ping.
+        bool useNative = NativePingWrapper.IsAvailable;
 
         foreach (var host in _hosts)
         {
@@ -47,8 +46,7 @@ public class NetworkCollector
 
             if (useNative)
             {
-                int rc = NativePingWrapper.PingHost(host, _timeoutMs, out rtt);
-                success = rc == 0;
+                success = NativePingWrapper.TryPing(host, _timeoutMs, out rtt);
             }
             else
             {
